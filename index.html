@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f6">
+
+  <meta name="description" content="Rohit Shelar is a Motion Designer and Animator creating animated explainer videos, product launch films, app demos, promo video ads, and studio-grade AI-powered brand commercials.">
+
+  <title>Rohit Shelar — Motion Designer &amp; Animator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8f8f6;
+      --surface: #ffffff;
+      --dark: #171815;
+      --text: #20211e;
+      --muted: #777870;
+      --line: #e7e7e1;
+      --accent: #b8ef78;
+      --max-width: 1200px;
+      --radius: 20px;
+      --rainbow: linear-gradient(100deg, #ff5c8a 0%, #ff9d50 22%, #f5d547 42%, #69d59a 61%, #4cbdeb 80%, #8c75ef 100%);
+      --glass-white: rgba(255,255,255,.64);
+      --glass-border: rgba(255,255,255,.88);
+      --glass-shadow: 0 12px 34px rgba(28,31,25,.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248,248,246,.76);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 1px solid rgba(230,230,224,.8);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #62635c;
+      font-size: 13px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: #000;
+    }
+
+    .nav-links .nav-contact {
+      background: #171815;
+      color: #fff;
+      padding: 11px 19px;
+      border-radius: 100px;
+      border: 1px solid #171815;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .nav-links .nav-contact:hover {
+      background: #34352f;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 21px;
+      border-radius: 100px;
+      border: 1px solid var(--dark);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: white;
+    }
+
+    .btn-light {
+      background: transparent;
+      color: var(--dark);
+    }
+
+    .btn-green {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--dark);
+    }
+
+    .btn-hero {
+      position: relative;
+      overflow: hidden;
+      gap: 14px;
+      padding: 16px 25px;
+      border: 1px solid #c7d7b8;
+      border-radius: 100px;
+      background: linear-gradient(135deg,#e4f2d7 0%,#c8e5ae 52%,#b6d995 100%);
+      color: #20291c;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1px;
+      box-shadow: 0 8px 22px rgba(89,117,66,.13), inset 0 1px 0 rgba(255,255,255,.8);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+
+    .btn-hero span {
+      display: inline-block;
+      font-size: 17px;
+      transition: transform .25s ease;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      filter: saturate(1.06);
+      box-shadow: 0 13px 28px rgba(89,117,66,.2), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+
+    .btn-hero:hover span {
+      transform: translate(3px,3px);
+    }
+
+    /* COMMON */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 8px 13px;
+      color: #62635c;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-inline: auto;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6cb94c;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+
+    .kicker {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2 {
+      font-family: Manrope, sans-serif;
+      font-weight: 600;
+      font-size: clamp(35px, 5vw, 59px);
+      letter-spacing: -3px;
+      line-height: 1.08;
+    }
+
+    .section-description {
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero {
+      text-align: center;
+      padding-top: 88px;
+      padding-bottom: 48px;
+    }
+
+    .hero h1 {
+      font-family: Manrope, sans-serif;
+      max-width: 1000px;
+      margin: 25px auto 0;
+      font-size: clamp(54px, 9vw, 112px);
+      line-height: .99;
+      letter-spacing: -6px;
+      font-weight: 600;
+    }
+
+    .hero h1 span {
+      display: inline-block;
+      color: transparent;
+      background: var(--rainbow);
+      background-size: 180% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: rainbow-drift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes rainbow-drift {
+      from { background-position: 0% 50%; }
+      to { background-position: 100% 50%; }
+    }
+
+    .hero-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 27px;
+    }
+
+    .hero-description {
+      max-width: 680px;
+      margin-inline: auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* HERO LIVE MOTION REEL STACK */
+
+    .hero-showcase {
+      position: relative;
+      display: block;
+      height: 440px;
+      max-width: 1000px;
+      margin: 34px auto 0;
+      isolation: isolate;
+    }
+
+    .hero-collage-card {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #1c1e1a;
+      box-shadow: 0 22px 55px rgba(30,32,25,.14);
+      border: 7px solid rgba(255,255,255,.88);
+      cursor: pointer;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .hero-collage-card:hover {
+      box-shadow: 0 30px 70px rgba(30,32,25,.22);
+    }
+
+    .hero-collage-card img,
+    .hero-collage-card video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-collage-poster {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #fff;
+      text-align: center;
+      position: relative;
+    }
+
+    .poster-one {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(140,117,239,.45), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(76,189,235,.4), transparent 50%),
+        linear-gradient(135deg, #17191f, #272b36);
+    }
+
+    .poster-two {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(255,157,80,.42), transparent 45%),
+        radial-gradient(circle at 25% 85%, rgba(255,92,138,.38), transparent 50%),
+        linear-gradient(135deg, #211b1d, #35272d);
+    }
+
+    .poster-three {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(184,239,120,.38), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(105,213,154,.35), transparent 50%),
+        linear-gradient(135deg, #18201a, #243127);
+    }
+
+    .hero-collage-poster strong {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(16px, 2vw, 22px);
+      letter-spacing: -.5px;
+      margin-top: 10px;
+    }
+
+    .hero-collage-poster small {
+      font-size: 11px;
+      opacity: .72;
+      margin-top: 4px;
+    }
+
+    .hero-play-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.35);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      padding-left: 2px;
+    }
+
+    .hero-collage-main {
+      width: 39%;
+      height: 74%;
+      left: 7%;
+      top: 2%;
+      z-index: 2;
+      transform: rotate(-5deg);
+      animation: collage-float-a 7s ease-in-out infinite;
+    }
+
+    .hero-collage-social {
+      width: 39%;
+      height: 72%;
+      right: 7%;
+      top: 1%;
+      z-index: 1;
+      transform: rotate(5deg);
+      animation: collage-float-c 7.5s ease-in-out infinite;
+    }
+
+    .hero-collage-third {
+      width: 40%;
+      height: 68%;
+      left: 30%;
+      top: 30%;
+      z-index: 3;
+      transform: rotate(3deg);
+      animation: collage-float-a 8s ease-in-out infinite;
+    }
+
+    .hero-collage-label {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 7px 11px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.9);
+      color: #262720;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-collage-note {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+
+    @keyframes collage-float-a {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -10px; }
+    }
+
+    @keyframes collage-float-c {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+
+    /* CLIENTS / BRANDS MARQUEE */
+
+    .clients-section {
+      padding: 44px 0 62px;
+      overflow: hidden;
+    }
+
+    .clients-heading {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .clients-heading h2 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing: -1.5px;
+      margin: 6px 0 8px;
+    }
+
+    .clients-heading .section-description {
+      max-width: none;
+    }
+
+    .logo-marquee {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    .logo-track {
+      display: flex;
+      width: max-content;
+      animation: logo-marquee 42s linear infinite;
+    }
+
+    .logo-marquee:hover .logo-track {
+      animation-play-state: paused;
+    }
+
+    .logo-set {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 24px;
+      padding-right: 24px;
+    }
+
+    .logo-item {
+      width: 190px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 1px dashed rgba(119,120,112,.32);
+      border-radius: 17px;
+      background: rgba(255,255,255,.7);
+      color: var(--muted);
+      font-family: Manrope, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      text-align: center;
+    }
+
+    .logo-item img {
+      max-width: 100%;
+      max-height: 64px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @keyframes logo-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SERVICES */
+
+    .services-section,
+    .process-section {
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(255,255,255,.72), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(209,224,255,.28), transparent 34%),
+        #efefea;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .service-card,
+    .process-card,
+    .tool-card {
+      background: var(--glass-white);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,.85);
+      -webkit-backdrop-filter: saturate(160%) blur(20px);
+      backdrop-filter: saturate(160%) blur(20px);
+      border-radius: var(--radius);
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+
+    .service-card {
+      padding: 26px;
+      min-height: 255px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover,
+    .process-card:hover,
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 42px rgba(28,31,25,.11), inset 0 1px 0 rgba(255,255,255,.95);
+    }
+
+    .service-card h3 {
+      font-family: Manrope, sans-serif;
+      font-size: 20px;
+      letter-spacing: -.7px;
+      margin-bottom: 9px;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+      margin-bottom: 20px;
+    }
+
+    .service-tags span {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      font-size: 10px;
+      color: #686960;
+      line-height: 1.35;
+      background: rgba(255,255,255,.45);
+    }
+
+    .service-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-bottom small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .service-bottom a {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--rainbow);
+      background-size: 180% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: #686960;
+      border-radius: 100px;
+      padding: 10px 16px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    .portfolio-grid {
+      columns: 4;
+      column-gap: 17px;
+    }
+
+    .portfolio-item {
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 17px;
+      break-inside: avoid;
+      cursor: pointer;
+      transition: opacity .25s, transform .25s;
+    }
+
+    .portfolio-item.hidden {
+      display: none;
+    }
+
+    .portfolio-art {
+      position: relative;
+      min-height: 170px;
+      overflow: hidden;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 22px;
+      isolation: isolate;
+      transition: transform .3s;
+    }
+
+    .portfolio-item:hover .portfolio-art {
+      transform: translateY(-4px);
+    }
+
+    .portfolio-art img,
+    .portfolio-art .portfolio-card-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .portfolio-art.has-image {
+      display: block;
+      padding: 0;
+      min-height: 0;
+      background: #efefea;
+      text-align: left;
+    }
+
+    .portfolio-art.has-image img {
+      position: static;
+      z-index: 0;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .portfolio-art.video-art {
+      overflow: hidden;
+      aspect-ratio: 9/16;
+      background: #e8e6df;
+    }
+
+    .portfolio-art.video-art.wide {
+      aspect-ratio: 16/10;
+    }
+
+    .video-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.9);
+      color: #171815;
+      box-shadow: 0 5px 20px rgba(0,0,0,.18);
+      font-size: 16px;
+      padding-left: 3px;
+      opacity: .88;
+      pointer-events: none;
+      transition: transform .25s ease;
+    }
+
+    .portfolio-item:hover .video-play {
+      transform: translate(-50%,-50%) scale(1.08);
+    }
+
+    .portfolio-art h3 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(17px, 1.8vw, 22px);
+      line-height: 1.1;
+      letter-spacing: -.6px;
+      color: #fff;
+    }
+
+    .portfolio-art p {
+      font-size: 10px;
+      margin-top: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.78);
+    }
+
+    .art-one {
+      min-height: 280px;
+      background: linear-gradient(140deg, #3c4654, #1b1f26);
+    }
+
+    .art-two {
+      min-height: 195px;
+      background: linear-gradient(140deg, #6b7a65, #2b3329);
+    }
+
+    .art-three {
+      min-height: 310px;
+      background: linear-gradient(140deg, #755b52, #2d221f);
+    }
+
+    .art-four {
+      min-height: 205px;
+      background: linear-gradient(140deg, #4b5268, #1d2029);
+    }
+
+    .art-five {
+      min-height: 290px;
+      background: linear-gradient(140deg, #746c50, #2b271c);
+    }
+
+    .art-six {
+      min-height: 190px;
+      background: linear-gradient(140deg, #825f69, #2f2024);
+    }
+
+    .art-seven {
+      min-height: 255px;
+      background: linear-gradient(140deg, #485448, #1c221d);
+    }
+
+    .art-eight {
+      min-height: 185px;
+      background: linear-gradient(140deg, #876b4d, #30251a);
+    }
+
+    .portfolio-meta {
+      padding: 12px 2px 4px;
+    }
+
+    .portfolio-meta h3 {
+      font-family: Manrope, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -.2px;
+    }
+
+    .portfolio-meta p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .portfolio-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 25px;
+    }
+
+    /* PORTFOLIO PREVIEW MODAL */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,.78);
+      padding: 25px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg);
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 25px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      width: 37px;
+      height: 37px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--dark);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-preview {
+      min-height: 300px;
+      border-radius: 13px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      color: white;
+      background: #272924;
+    }
+
+    .modal-preview img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+    }
+
+    .modal-preview video {
+      width: 100%;
+      max-height: 68vh;
+      display: block;
+      object-fit: contain;
+      background: #111;
+      border-radius: 12px;
+    }
+
+    .modal-content h3 {
+      font-family: Manrope, sans-serif;
+      font-size: 22px;
+      margin-top: 20px;
+    }
+
+    .modal-content p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    /* PROCESS (5-step balanced 3 + 2 grid) */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .process-card {
+      padding: 29px;
+      grid-column: span 2;
+    }
+
+    .process-card:nth-child(4),
+    .process-card:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    .process-number {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .process-card h3 {
+      font-family: Manrope, sans-serif;
+      font-size: 20px;
+      margin-top: 32px;
+      margin-bottom: 9px;
+      letter-spacing: -.5px;
+    }
+
+    .process-card p {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    /* TOOLS */
+
+    .tools-marquee {
+      padding: 10px 0 20px;
+    }
+
+    .tools-marquee .logo-track {
+      animation-duration: 50s;
+    }
+
+    .tool-logo-item {
+      min-width: 158px;
+      height: 92px;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .tool-logo-item img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .tool-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: Manrope, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: #1d1f1b;
+    }
+
+    .badge-ae { background: #1c0c40; color: #b9a4ff; }
+    .badge-pr { background: #1b0a33; color: #d6a2ff; }
+    .badge-ai { background: #331c05; color: #ff9a3d; }
+    .badge-ps { background: #001e36; color: #31a8ff; }
+    .badge-bl { background: #2c1e12; color: #f5792a; }
+    .badge-dr { background: #1f242c; color: #8ad6ff; }
+
+    .tool-logo-item span {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 80px;
+    }
+
+    .about-title h2 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+      font-weight: 600;
+    }
+
+    .about-copy p {
+      color: #6c6d65;
+      font-size: 15px;
+      margin-bottom: 19px;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+    }
+
+    .about-highlight {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 19px;
+      margin-top: 29px;
+      color: #5c5d55;
+      font-size: 14px;
+    }
+
+    /* FAQ */
+
+    .faq-section {
+      background: #f2f2ee;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-intro h2 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin: 12px 0 18px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 19px 0;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 22px;
+      line-height: 1;
+      color: #777870;
+      transition: transform .2s;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 650px;
+      padding: 12px 34px 0 0;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      padding-top: 35px;
+      padding-bottom: 80px;
+    }
+
+    .contact-box {
+      padding: clamp(35px, 7vw, 80px);
+      border-radius: 27px;
+      background: var(--dark);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .15;
+      filter: blur(100px);
+      right: -110px;
+      bottom: -190px;
+    }
+
+    .contact-box .kicker {
+      color: #c0c1b8;
+    }
+
+    .contact-box h2 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(43px, 7vw, 85px);
+      letter-spacing: -4px;
+      line-height: 1.02;
+      font-weight: 600;
+      max-width: 760px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-box > p {
+      color: #bdbeb5;
+      font-size: 14px;
+      max-width: 460px;
+      margin: 20px 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-box .btn-green,
+    .contact-box .btn-whatsapp {
+      background: var(--rainbow);
+      background-size: 180% 100%;
+      border: 0;
+      color: #171815;
+      box-shadow: 0 8px 22px rgba(140,117,239,.16);
+    }
+
+    .contact-box .btn-green:hover,
+    .contact-box .btn-whatsapp:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 11px 28px rgba(140,117,239,.22);
+    }
+
+    /* FOOTER */
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 25px 0 35px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer a {
+      color: var(--text);
+    }
+
+    /* REVEAL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1050px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-card,
+      .process-card:nth-child(4),
+      .process-card:nth-child(5) {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .portfolio-grid {
+        columns: 3;
+      }
+
+      .about-grid {
+        gap: 40px;
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding-top: 68px;
+      }
+
+      .hero h1 {
+        letter-spacing: -3.5px;
+      }
+
+      .hero-description {
+        max-width: 540px;
+        font-size: 14px;
+      }
+
+      .hero-showcase {
+        height: 360px;
+        margin-top: 30px;
+      }
+
+      .hero-collage-main {
+        width: 47%;
+        height: 62%;
+        left: 1%;
+        top: 2%;
+      }
+
+      .hero-collage-social {
+        width: 47%;
+        height: 60%;
+        right: 1%;
+        top: 1%;
+      }
+
+      .hero-collage-third {
+        width: 48%;
+        height: 57%;
+        left: 26%;
+        top: 39%;
+      }
+
+      .hero-collage-label {
+        left: 7px;
+        bottom: 7px;
+        padding: 5px 7px;
+        font-size: 8px;
+      }
+
+      .hero-collage-note {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      nav {
+        min-height: 67px;
+      }
+
+      .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .nav-links a:not(.nav-contact) {
+        display: none;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .services-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid {
+        columns: 2;
+        column-gap: 10px;
+      }
+
+      .portfolio-item {
+        margin-bottom: 10px;
+      }
+
+      .portfolio-art {
+        padding: 14px;
+      }
+
+      .portfolio-art h3 {
+        font-size: 16px;
+      }
+
+      .logo-set {
+        gap: 12px;
+        padding-right: 12px;
+      }
+
+      .logo-item {
+        width: 145px;
+        height: 76px;
+        padding: 10px 14px;
+      }
+
+      .tool-logo-item {
+        min-width: 128px;
+        height: 82px;
+        padding: 10px 14px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .contact-box {
+        border-radius: 20px;
+      }
+
+      .contact-box h2 {
+        letter-spacing: -2.5px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero-showcase {
+        height: 320px;
+      }
+
+      .hero-collage-main,
+      .hero-collage-social {
+        height: 53%;
+      }
+
+      .hero-collage-third {
+        height: 50%;
+        top: 43%;
+      }
+
+      .portfolio-grid {
+        columns: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .hero h1 span,
+      .hero-collage-card,
+      .logo-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">Rohit Shelar</a>
+
+      <div class="nav-links">
+        <a href="#clients">Clients</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#process">Process</a>
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-contact">Let's talk ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+
+    <header class="hero container" id="home">
+      <div class="eyebrow"><span class="dot"></span> Motion Designer &amp; Animator</div>
+      <h1>Ideas deserve<br><span>to move.</span></h1>
+      <div class="hero-bottom">
+        <p class="hero-description">
+          I craft animated explainers, product &amp; feature launch films, app demos, and studio-grade AI-powered video ads — built to simplify your message and stop the scroll.
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-hero">Explore My Work <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+
+      <!-- LIVE MOTION REEL STACK (replace poster divs with <video> or <img> once assets are ready) -->
+      <div class="hero-showcase" aria-label="A floating collage of featured motion design projects">
+
+        <div class="hero-collage-card hero-collage-main"
+             data-modal-title="Featured — App Demo &amp; UI Motion"
+             data-modal-desc="Replace this placeholder with your hero App Demo .mp4 (add data-video=&quot;assets/hero-app.mp4&quot;).">
+          <div class="hero-collage-poster poster-one">
+            <span class="hero-play-badge" aria-hidden="true">▶</span>
+            <strong>App Demo Reel</strong>
+            <small>Swap with .mp4 / poster</small>
+          </div>
+          <span class="hero-collage-label">App &amp; UI Demo</span>
+        </div>
+
+        <div class="hero-collage-card hero-collage-social"
+             data-modal-title="Featured — Animated Explainer"
+             data-modal-desc="Replace this placeholder with your hero Explainer .mp4 (add data-video=&quot;assets/hero-explainer.mp4&quot;).">
+          <div class="hero-collage-poster poster-two">
+            <span class="hero-play-badge" aria-hidden="true">▶</span>
+            <strong>Explainer Film</strong>
+            <small>Swap with .mp4 / poster</small>
+          </div>
+          <span class="hero-collage-label">Animated Explainer</span>
+        </div>
+
+        <div class="hero-collage-card hero-collage-third"
+             data-modal-title="Featured — AI Powered Brand Ad"
+             data-modal-desc="Replace this placeholder with your best AI Brand Ad .mp4 (add data-video=&quot;assets/hero-ai-ad.mp4&quot;).">
+          <div class="hero-collage-poster poster-three">
+            <span class="hero-play-badge" aria-hidden="true">▶</span>
+            <strong>AI Brand Commercial</strong>
+            <small>Studio look, fraction of the shoot cost</small>
+          </div>
+          <span class="hero-collage-label">AI Brand Ad</span>
+        </div>
+
+        <span class="hero-collage-note">Click any frame to preview — looping video ready.</span>
+      </div>
+    </header>
+
+    <!-- CLIENTS / BRANDS (replace placeholder boxes with your <img> logos) -->
+
+    <section class="clients-section" id="clients">
+      <div class="container">
+        <div class="clients-heading reveal">
+          <p class="kicker">01 — Selected collaborations</p>
+          <h2>Brands I've worked with.</h2>
+          <p class="section-description">Drop your new company logo files inside <code>assets/</code> to replace these slots.</p>
+        </div>
+        <div class="logo-marquee client-marquee reveal" aria-label="Brands worked with">
+          <div class="logo-track">
+            <div class="logo-set">
+              <div class="logo-item">Brand Logo 01</div>
+              <div class="logo-item">Brand Logo 02</div>
+              <div class="logo-item">Brand Logo 03</div>
+              <div class="logo-item">Brand Logo 04</div>
+              <div class="logo-item">Brand Logo 05</div>
+              <div class="logo-item">Brand Logo 06</div>
+              <div class="logo-item">Brand Logo 07</div>
+            </div>
+            <div class="logo-set" aria-hidden="true">
+              <div class="logo-item">Brand Logo 01</div>
+              <div class="logo-item">Brand Logo 02</div>
+              <div class="logo-item">Brand Logo 03</div>
+              <div class="logo-item">Brand Logo 04</div>
+              <div class="logo-item">Brand Logo 05</div>
+              <div class="logo-item">Brand Logo 06</div>
+              <div class="logo-item">Brand Logo 07</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="services-section" id="services">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div>
+            <p class="kicker">02 — My services</p>
+            <h2>What can I animate<br>for you?</h2>
+          </div>
+
+          <p class="section-description">
+            Outcome-focused motion design and AI video production built for startups, SaaS teams, apps, and growing brands.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card reveal">
+            <h3>Animated Explainer Video</h3>
+            <p>
+              Clear, story-driven videos that turn complex products, services, or ideas into easy-to-follow visual stories.
+            </p>
+            <div class="service-tags">
+              <span>2D motion</span>
+              <span>Storytelling</span>
+              <span>Script to final</span>
+            </div>
+            <div class="service-bottom">
+              <small>Custom quotes available</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=Animated%20Explainer%20Video%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Product Launch Videos</h3>
+            <p>
+              High-energy launch films crafted to build hype, reveal your product cleanly, and make a memorable first impression.
+            </p>
+            <div class="service-tags">
+              <span>Launch trailers</span>
+              <span>2D &amp; 3D visuals</span>
+              <span>Social cutdowns</span>
+            </div>
+            <div class="service-bottom">
+              <small>Custom quotes available</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=Product%20Launch%20Video%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>App Demo Videos</h3>
+            <p>
+              Sleek mobile and web UI animations that walk users smoothly through your app's core screens and value.
+            </p>
+            <div class="service-tags">
+              <span>UI motion</span>
+              <span>App Store previews</span>
+              <span>Walkthroughs</span>
+            </div>
+            <div class="service-bottom">
+              <small>Custom quotes available</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=App%20Demo%20Video%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Feature Launch Videos</h3>
+            <p>
+              Focused announcement videos that spotlight new updates, workflows, and improvements so customers notice and adopt them.
+            </p>
+            <div class="service-tags">
+              <span>SaaS updates</span>
+              <span>Kinetic type</span>
+              <span>Release reels</span>
+            </div>
+            <div class="service-bottom">
+              <small>Custom quotes available</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=Feature%20Launch%20Video%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Product Demo Videos</h3>
+            <p>
+              Practical, polished demonstrations showing how your product works in real use cases—ideal for websites and sales decks.
+            </p>
+            <div class="service-tags">
+              <span>Guided demos</span>
+              <span>Screen motion</span>
+              <span>Sales enablement</span>
+            </div>
+            <div class="service-bottom">
+              <small>Custom quotes available</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=Product%20Demo%20Video%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Animated Promo Video Ads</h3>
+            <p>
+              Scroll-stopping short ads tailored for Instagram, YouTube, and LinkedIn campaigns to drive clicks and conversions.
+            </p>
+            <div class="service-tags">
+              <span>Paid social ads</span>
+              <span>Hook-first edits</span>
+              <span>Multi-aspect ratio</span>
+            </div>
+            <div class="service-bottom">
+              <small>Custom quotes available</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=Animated%20Promo%20Video%20Ad%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>AI Powered Video Ads</h3>
+            <p>
+              Cinematic, studio-style brand commercials created with AI production—delivering the look of a live-action shoot at a fraction of the cost.
+            </p>
+            <div class="service-tags">
+              <span>Studio-grade look</span>
+              <span>No shoot overhead</span>
+              <span>Fast turnaround</span>
+            </div>
+            <div class="service-bottom">
+              <small>Budget-friendly production</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=AI%20Powered%20Video%20Ad%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Tutorial Video</h3>
+            <p>
+              Clean, well-paced instructional videos and onboarding guides with callouts, motion cues, and clear voiceover sync.
+            </p>
+            <div class="service-tags">
+              <span>Onboarding</span>
+              <span>How-to guides</span>
+              <span>Visual callouts</span>
+            </div>
+            <div class="service-bottom">
+              <small>Custom quotes available</small>
+              <a href="mailto:shelar.rohit2332@gmail.com?subject=Tutorial%20Video%20Enquiry">Enquire ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section id="portfolio">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div>
+            <p class="kicker">03 — Portfolio</p>
+            <h2>Selected motion<br>&amp; video work.</h2>
+          </div>
+
+          <p class="section-description">
+            Filter by project type. Placeholder cards are ready for your videos and posters whenever you share them.
+          </p>
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+
+        <div class="portfolio-filters">
+          <button class="filter-btn active" data-filter="all">All work</button>
+          <button class="filter-btn" data-filter="explainers">Explainers</button>
+          <button class="filter-btn" data-filter="launches">Product &amp; Feature Launches</button>
+          <button class="filter-btn" data-filter="demos">App &amp; UI Demos</button>
+          <button class="filter-btn" data-filter="promos">Promo Ads</button>
+          <button class="filter-btn" data-filter="ai-ads">AI Brand Ads</button>
+        </div>
+
+        <!-- PINTEREST STYLE MASONRY GRID (add data-video="assets/file.mp4" to any item to enable inline looping preview + modal player) -->
+
+        <div class="portfolio-grid" id="portfolioGrid">
+
+          <article class="portfolio-item reveal" data-category="ai-ads" data-title="AI Brand Commercial — Placeholder 01" data-description="Studio-grade AI-generated brand advertisement crafted without live-action shoot costs. Replace with your video asset.">
+            <div class="portfolio-art art-one">
+              <h3>AI Brand<br>Commercial</h3>
+              <p>9:16 / 16:9 Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>AI Brand Commercial 01</h3>
+              <p>AI brand ads · Placeholder</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item reveal" data-category="launches" data-title="Product Launch Film — Placeholder 01" data-description="High-impact launch trailer blending kinetic typography and smooth transitions. Replace with your video asset.">
+            <div class="portfolio-art art-two">
+              <h3>Product<br>Launch Film</h3>
+              <p>Launch Trailer Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>Product Launch Film 01</h3>
+              <p>Product &amp; feature launches · Placeholder</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item reveal" data-category="demos" data-title="App Demo Walkthrough — Placeholder 01" data-description="Clean UI motion showcasing app screens and key user flows. Replace with your video asset.">
+            <div class="portfolio-art art-three">
+              <h3>App Demo<br>Walkthrough</h3>
+              <p>UI Motion Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>App Demo Walkthrough 01</h3>
+              <p>App &amp; UI demos · Placeholder</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item reveal" data-category="explainers" data-title="Animated Explainer — Placeholder 01" data-description="Custom 2D animated explainer simplifying a product story. Replace with your video asset.">
+            <div class="portfolio-art art-four">
+              <h3>Animated<br>Explainer</h3>
+              <p>Explainer Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>Animated Explainer 01</h3>
+              <p>Explainers · Placeholder</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item reveal" data-category="promos" data-title="Animated Promo Ad — Placeholder 01" data-description="Short-form motion ad designed for paid social campaigns. Replace with your video asset.">
+            <div class="portfolio-art art-five">
+              <h3>Animated<br>Promo Ad</h3>
+              <p>Social Ad Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>Animated Promo Ad 01</h3>
+              <p>Promo ads · Placeholder</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item reveal" data-category="launches" data-title="Feature Launch Video — Placeholder 02" data-description="Focused SaaS feature release reel with crisp callouts and pacing. Replace with your video asset.">
+            <div class="portfolio-art art-six">
+              <h3>Feature<br>Launch Reel</h3>
+              <p>Release Video Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>Feature Launch Reel 02</h3>
+              <p>Product &amp; feature launches · Placeholder</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item reveal" data-category="ai-ads" data-title="AI Brand Commercial — Placeholder 02" data-description="Cinematic product storytelling powered by AI generation and sound design. Replace with your video asset.">
+            <div class="portfolio-art art-seven">
+              <h3>AI Product<br>Ad Film</h3>
+              <p>AI Commercial Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>AI Product Ad Film 02</h3>
+              <p>AI brand ads · Placeholder</p>
+            </div>
+          </article>
+
+          <article class="portfolio-item reveal" data-category="explainers" data-title="Tutorial &amp; Onboarding — Placeholder 02" data-description="Step-by-step tutorial animation with clear voiceover sync. Replace with your video asset.">
+            <div class="portfolio-art art-eight">
+              <h3>Tutorial<br>Guide</h3>
+              <p>Onboarding Slot</p>
+            </div>
+            <div class="portfolio-meta">
+              <h3>Tutorial Guide 02</h3>
+              <p>Explainers · Placeholder</p>
+            </div>
+          </article>
+
+        </div>
+
+        <p id="portfolioEmpty" class="portfolio-note" hidden>More projects in this category will be added soon.</p>
+        <p class="portfolio-note">Placeholder cards shown — drop your video files into <code>assets/</code> to populate this Pinterest-style grid.</p>
+
+      </div>
+    </section>
+
+    <!-- PORTFOLIO MODAL -->
+
+    <div class="modal" id="portfolioModal">
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose" aria-label="Close preview">×</button>
+        <div class="modal-preview" id="modalPreview">
+          <span>Project preview</span>
+        </div>
+        <h3 id="modalTitle">Project title</h3>
+        <p id="modalDescription">Project description</p>
+      </div>
+    </div>
+
+    <!-- PROCESS (5 STEPS) -->
+
+    <section class="process-section" id="process">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div>
+            <p class="kicker">04 — My process</p>
+            <h2>Clear workflow.<br>High-impact motion.</h2>
+          </div>
+
+          <p class="section-description">
+            A structured five-step process that takes your idea from initial script to polished, sound-designed delivery.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card reveal">
+            <span class="process-number">STEP 01</span>
+            <h3>Idea &amp; Script</h3>
+            <p>
+              We start by understanding your product and crafting a clear, engaging script that simplifies your message and builds a strong foundation for the entire video.
+            </p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-number">STEP 02</span>
+            <h3>Scene Planning</h3>
+            <p>
+              We translate the script into visual frames, mapping out scenes, transitions, and flow to ensure the story is structured, clear, and visually engaging.
+            </p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-number">STEP 03</span>
+            <h3>Visual Design</h3>
+            <p>
+              We design custom visuals, characters, and assets that align with your brand—creating a unique visual style that enhances storytelling and captures attention.
+            </p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-number">STEP 04</span>
+            <h3>Animation</h3>
+            <p>
+              We bring visuals to life with smooth, dynamic animation—focusing on timing, transitions, and movement to create an engaging and high-impact viewing experience.
+            </p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-number">STEP 05</span>
+            <h3>Sound Design</h3>
+            <p>
+              We add voiceover, sound effects, and music to enhance emotion and clarity—delivering a polished final video ready to engage and perform across platforms.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATIVE & AI TOOLS -->
+
+    <section id="tools">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div>
+            <p class="kicker">05 — My toolkit</p>
+            <h2>Tools behind<br>the motion.</h2>
+          </div>
+
+          <p class="section-description">
+            Industry-standard motion software combined with modern AI generation and audio tools for faster, sharper production.
+          </p>
+        </div>
+
+        <div class="logo-marquee tools-marquee reveal" aria-label="Motion design and AI tools">
+          <div class="logo-track">
+            <div class="logo-set">
+              <div class="tool-logo-item"><span class="tool-badge badge-ae">Ae</span><span>After Effects</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-pr">Pr</span><span>Premiere Pro</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-ai">Ai</span><span>Illustrator</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-ps">Ps</span><span>Photoshop</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-bl">Bl</span><span>Blender</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-dr">DR</span><span>DaVinci Resolve</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=figma.com&amp;sz=128" alt=""><span>Figma</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=128" alt=""><span>Higgsfield</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=128" alt=""><span>Whisper</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=epidemicsound.com&amp;sz=128" alt=""><span>Epidemic Sound</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=elevenlabs.io&amp;sz=128" alt=""><span>ElevenLabs</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=midjourney.com&amp;sz=128" alt=""><span>Midjourney</span></div>
+            </div>
+            <div class="logo-set" aria-hidden="true">
+              <div class="tool-logo-item"><span class="tool-badge badge-ae">Ae</span><span>After Effects</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-pr">Pr</span><span>Premiere Pro</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-ai">Ai</span><span>Illustrator</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-ps">Ps</span><span>Photoshop</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-bl">Bl</span><span>Blender</span></div>
+              <div class="tool-logo-item"><span class="tool-badge badge-dr">DR</span><span>DaVinci Resolve</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=figma.com&amp;sz=128" alt=""><span>Figma</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=128" alt=""><span>Higgsfield</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=128" alt=""><span>Whisper</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=epidemicsound.com&amp;sz=128" alt=""><span>Epidemic Sound</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=elevenlabs.io&amp;sz=128" alt=""><span>ElevenLabs</span></div>
+              <div class="tool-logo-item"><img src="https://www.google.com/s2/favicons?domain=midjourney.com&amp;sz=128" alt=""><span>Midjourney</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="container about-grid">
+
+        <div class="about-title reveal">
+          <p class="kicker">06 — About me</p>
+          <h2>Motion Designer<br>&amp; Animator.</h2>
+        </div>
+
+        <div class="about-copy reveal">
+          <p>
+            Hello! I'm <strong>Rohit Shelar</strong>, a Motion Designer &amp; Animator focused on turning complex products and bold brand ideas into engaging, high-impact videos.
+          </p>
+          <p>
+            I partner with startups, SaaS teams, apps, and brands to create animated explainers, product &amp; feature launch films, UI demos, and promotional video ads.
+          </p>
+          <p>
+            By pairing traditional motion craft with modern AI production workflows, I also produce studio-style brand commercials—giving you the visual polish of a big-budget shoot without the heavy production overhead.
+          </p>
+
+          <div class="about-highlight">
+            Strong storytelling, clean timing, crisp sound design, and practical budgets—everything built to perform across platforms.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <p class="kicker">07 — FAQ</p>
+          <h2>Good to know<br>before we begin.</h2>
+          <p class="section-description">A few quick answers to common project questions.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>What types of motion &amp; video projects do you create?</summary>
+            <p>I create animated explainer videos, product launch videos, app demo videos, feature launch videos, product demo videos, animated promo video ads, AI-powered brand commercials, and tutorial videos.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do AI-powered video ads compare to traditional shoots?</summary>
+            <p>They give you the cinematic feel of a studio commercial—custom scenes, lighting, and product storytelling—without paying for camera crews, studios, actors, or travel.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work in 2D or 3D?</summary>
+            <p>I choose the technique—2D motion, 3D visuals, or AI-assisted hybrid scenes—based on your script, visual style, and budget so you get the best result without unnecessary cost.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I get a quote and timeline?</summary>
+            <p>Share your product link, script or rough idea, target length, and references via email or WhatsApp. I'll reply with a clear quote and estimated delivery timeline before we start.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work with international clients?</summary>
+            <p>Yes. I collaborate with startups, agencies, and brands across different time zones worldwide.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are voiceover and sound design included?</summary>
+            <p>Yes. Step 05 covers voiceover syncing, sound effects, and licensed music so your final video is ready to publish right away.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+
+          <p class="kicker">08 — Let's work together</p>
+
+          <h2>Have a product?<br>Let's animate it.</h2>
+
+          <p>
+            Tell me about your launch, app, or ad campaign. Let's map out a video that explains clearly and stands out immediately.
+          </p>
+
+          <div class="contact-actions">
+            <a
+              class="btn btn-green"
+              href="mailto:shelar.rohit2332@gmail.com?subject=Motion%20Design%20Project%20Enquiry"
+            >
+              Email me ↗
+            </a>
+
+            <a
+              class="btn btn-whatsapp"
+              href="https://wa.me/918459105972?text=Hi%20Rohit%2C%20I%20am%20interested%20in%20your%20motion%20design%20and%20animation%20services."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp me ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="container">
+    <p>© <span id="year"></span> Rohit Shelar. All rights reserved.</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Portfolio category filtering
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const portfolioItems = document.querySelectorAll(".portfolio-item");
+
+    // Auto-mount muted looping inline previews for any portfolio item that has data-video
+    portfolioItems.forEach(item => {
+      const videoSource = item.dataset.video;
+      const artwork = item.querySelector(".portfolio-art.video-art");
+      if (!videoSource || !artwork) return;
+      const preview = document.createElement("video");
+      preview.className = "portfolio-card-video";
+      preview.src = videoSource;
+      preview.muted = true;
+      preview.defaultMuted = true;
+      preview.autoplay = true;
+      preview.loop = true;
+      preview.playsInline = true;
+      preview.setAttribute("muted", "");
+      preview.setAttribute("autoplay", "");
+      preview.setAttribute("loop", "");
+      preview.setAttribute("playsinline", "");
+      preview.preload = "metadata";
+      artwork.querySelector(".video-poster-placeholder")?.remove();
+      artwork.prepend(preview);
+      const playAttempt = preview.play();
+      if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const selectedFilter = button.dataset.filter;
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        let visibleCount = 0;
+        portfolioItems.forEach(item => {
+          const category = item.dataset.category;
+          if (selectedFilter === "all" || category === selectedFilter) {
+            item.classList.remove("hidden");
+            const cardVideo = item.querySelector(".portfolio-card-video");
+            if (cardVideo) {
+              const attempt = cardVideo.play();
+              if (attempt && attempt.catch) attempt.catch(() => {});
+            }
+            visibleCount++;
+          } else {
+            item.classList.add("hidden");
+            const cardVideo = item.querySelector(".portfolio-card-video");
+            if (cardVideo) cardVideo.pause();
+          }
+        });
+        const emptyState = document.getElementById("portfolioEmpty");
+        if (emptyState) emptyState.hidden = visibleCount !== 0;
+      });
+    });
+
+    // Modal preview (works for both Portfolio items and Hero collage cards)
+    const modal = document.getElementById("portfolioModal");
+    const modalPreview = document.getElementById("modalPreview");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalClose = document.getElementById("modalClose");
+
+    function openModal({ title, description, videoSource, imageEl, fallbackBg }) {
+      modalTitle.textContent = title || "Project preview";
+      modalDescription.textContent = description || "";
+      modalPreview.innerHTML = "";
+
+      if (videoSource) {
+        const previewVideo = document.createElement("video");
+        previewVideo.src = videoSource;
+        previewVideo.controls = true;
+        previewVideo.autoplay = true;
+        previewVideo.muted = false;
+        previewVideo.playsInline = true;
+        modalPreview.appendChild(previewVideo);
+      } else if (imageEl) {
+        const previewImage = document.createElement("img");
+        previewImage.src = imageEl.src;
+        previewImage.alt = imageEl.alt || title;
+        modalPreview.appendChild(previewImage);
+      } else {
+        const previewText = document.createElement("div");
+        previewText.innerHTML =
+          "<strong>Video placeholder</strong><br><small>Add your .mp4 inside assets/ and set data-video to play it here.</small>";
+        modalPreview.appendChild(previewText);
+        if (fallbackBg) modalPreview.style.background = fallbackBg;
+      }
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    portfolioItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const artwork = item.querySelector(".portfolio-art");
+        openModal({
+          title: item.dataset.title,
+          description: item.dataset.description,
+          videoSource: item.dataset.video,
+          imageEl: artwork ? artwork.querySelector("img") : null,
+          fallbackBg: artwork ? getComputedStyle(artwork).background : null
+        });
+      });
+    });
+
+    document.querySelectorAll(".hero-collage-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const poster = card.querySelector(".hero-collage-poster");
+        openModal({
+          title: card.dataset.modalTitle,
+          description: card.dataset.modalDesc,
+          videoSource: card.dataset.video,
+          imageEl: card.querySelector("img"),
+          fallbackBg: poster ? getComputedStyle(poster).background : null
+        });
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+      const activeVideo = modalPreview.querySelector("video");
+      if (activeVideo) activeVideo.pause();
+      modalPreview.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    // Scroll reveal animations
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+
+</body>
+</html>
