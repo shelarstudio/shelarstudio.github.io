@@ -22,7 +22,7 @@
       --muted: #777870;
       --line: #e7e7e1;
       --accent: #b8ef78;
-      --max-width: 1200px;
+      --max-width: 1320px;
       --radius: 20px;
       --rainbow: linear-gradient(100deg, #ff5c8a 0%, #ff9d50 22%, #f5d547 42%, #69d59a 61%, #4cbdeb 80%, #8c75ef 100%);
       --glass-white: rgba(255,255,255,.64);
@@ -68,7 +68,7 @@
     }
 
     .container {
-      width: min(var(--max-width), calc(100% - 48px));
+      width: min(var(--max-width), calc(100% - 32px));
       margin: auto;
     }
 
@@ -102,7 +102,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 28px;
     }
 
     .nav-links a {
@@ -191,7 +191,7 @@
     /* COMMON */
 
     section {
-      padding: 100px 0;
+      padding: 96px 0;
     }
 
     .eyebrow {
@@ -220,7 +220,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 30px;
-      margin-bottom: 38px;
+      margin-bottom: 36px;
     }
 
     .section-heading h2 {
@@ -241,13 +241,13 @@
 
     .hero {
       text-align: center;
-      padding-top: 88px;
-      padding-bottom: 56px;
+      padding-top: 84px;
+      padding-bottom: 52px;
     }
 
     .hero h1 {
       font-family: Manrope, sans-serif;
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 25px auto 0;
       font-size: clamp(54px, 9vw, 112px);
       line-height: .99;
@@ -275,15 +275,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 25px;
-      margin-top: 27px;
-    }
-
-    .hero-description {
-      max-width: 680px;
-      margin-inline: auto;
-      color: var(--muted);
-      font-size: 16px;
+      gap: 24px;
+      margin-top: 26px;
     }
 
     .hero-actions {
@@ -298,9 +291,9 @@
     .hero-showcase {
       position: relative;
       display: block;
-      max-width: 1040px;
+      max-width: 1120px;
       height: 450px;
-      margin: 40px auto 0;
+      margin: 38px auto 0;
       isolation: isolate;
       pointer-events: none;
       user-select: none;
@@ -407,6 +400,8 @@
       overflow: hidden;
       width: 100%;
       position: relative;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
     }
 
     .logo-track {
@@ -423,8 +418,8 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      gap: 24px;
-      padding-right: 24px;
+      gap: 20px;
+      padding-right: 20px;
     }
 
     .logo-item {
@@ -481,7 +476,7 @@
 
     .service-card {
       padding: 26px;
-      min-height: 190px;
+      min-height: 184px;
       display: flex;
       flex-direction: column;
     }
@@ -511,8 +506,7 @@
       border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-end;
     }
 
     .service-bottom a {
@@ -531,13 +525,13 @@
 
     .portfolio-grid {
       columns: 4;
-      column-gap: 17px;
+      column-gap: 16px;
     }
 
     .portfolio-item {
       display: inline-block;
       width: 100%;
-      margin-bottom: 17px;
+      margin-bottom: 16px;
       break-inside: avoid;
       cursor: pointer;
       transition: transform .3s;
@@ -631,27 +625,25 @@
       border-radius: 14px;
     }
 
-    /* PROCESS (5-STEP WITH BIG OVERLAPPING LEFT NUMBERS) */
+    /* PROCESS (5-STEP WITH MONOCHROME CONTAINER-HEIGHT NUMBERS) */
 
     .process-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 24px 20px;
-      padding-left: 18px;
+      gap: 16px;
     }
 
     .process-card {
       position: relative;
       display: flex;
-      align-items: flex-start;
+      align-items: stretch;
       background: var(--glass-white);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,.85);
       -webkit-backdrop-filter: saturate(160%) blur(20px);
       backdrop-filter: saturate(160%) blur(20px);
       border-radius: var(--radius);
-      padding: 28px 26px 28px 34px;
-      border-left: 4px solid var(--step-accent, #6cb94c);
+      overflow: hidden;
       grid-column: span 2;
       transition: transform .25s, box-shadow .25s;
     }
@@ -666,28 +658,29 @@
       box-shadow: 0 18px 42px rgba(28,31,25,.11), inset 0 1px 0 rgba(255,255,255,.95);
     }
 
-    .process-card[data-step="1"] { --step-accent: #4cbdeb; }
-    .process-card[data-step="2"] { --step-accent: #ff5c8a; }
-    .process-card[data-step="3"] { --step-accent: #69d59a; }
-    .process-card[data-step="4"] { --step-accent: #ff9d50; }
-    .process-card[data-step="5"] { --step-accent: #8c75ef; }
-
     .step-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 0 14px;
       font-family: Manrope, sans-serif;
       font-weight: 800;
-      font-size: clamp(54px, 5vw, 76px);
-      line-height: 0.88;
-      letter-spacing: -3px;
-      color: var(--step-accent, #171815);
-      margin-left: -58px;
-      margin-right: 18px;
+      font-size: clamp(64px, 6.2vw, 96px);
+      line-height: 1;
+      letter-spacing: -4px;
+      color: var(--dark);
+      background: rgba(23,24,21,.045);
+      border-right: 1px solid var(--line);
       flex-shrink: 0;
-      text-shadow:
-        -3px 0 0 var(--bg),
-         3px 0 0 var(--bg),
-         0 -3px 0 var(--bg),
-         0 3px 0 var(--bg),
-         0 8px 18px rgba(23,24,21,.12);
+      user-select: none;
+    }
+
+    .process-body {
+      padding: 24px 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .process-body h3 {
@@ -702,7 +695,7 @@
       color: var(--muted);
     }
 
-    /* TOOLS MARQUEE (ready for your exact list & PNGs) */
+    /* TOOLS MARQUEE */
 
     .tools-marquee {
       padding: 10px 0 20px;
@@ -746,7 +739,7 @@
     .about-grid {
       display: grid;
       grid-template-columns: .85fr 1.15fr;
-      gap: 80px;
+      gap: 72px;
     }
 
     .about-title h2 {
@@ -776,7 +769,7 @@
     .faq-layout {
       display: grid;
       grid-template-columns: .8fr 1.2fr;
-      gap: 70px;
+      gap: 64px;
       align-items: start;
     }
 
@@ -968,11 +961,6 @@
         letter-spacing: -3.5px;
       }
 
-      .hero-description {
-        max-width: 540px;
-        font-size: 14px;
-      }
-
       .hero-showcase {
         height: 300px;
         margin-top: 30px;
@@ -999,7 +987,7 @@
 
     @media (max-width: 650px) {
       .container {
-        width: calc(100% - 32px);
+        width: calc(100% - 24px);
       }
 
       nav {
@@ -1028,14 +1016,10 @@
         grid-template-columns: 1fr;
       }
 
-      .process-grid {
-        padding-left: 12px;
-      }
-
       .step-num {
-        font-size: 52px;
-        margin-left: -42px;
-        margin-right: 12px;
+        min-width: 58px;
+        font-size: 56px;
+        letter-spacing: -2.5px;
       }
 
       .portfolio-grid {
@@ -1133,9 +1117,6 @@
       <div class="eyebrow"><span class="dot"></span> Motion Design &amp; Animation</div>
       <h1>Ideas deserve<br><span>to move.</span></h1>
       <div class="hero-bottom">
-        <p class="hero-description">
-          Animated explainers, product &amp; feature launches, app demos, and studio-grade AI-powered brand commercials.
-        </p>
         <div class="hero-actions">
           <a href="#portfolio" class="btn btn-hero">Explore My Work <span aria-hidden="true">↘</span></a>
         </div>
@@ -1196,10 +1177,6 @@
           <div>
             <h2>What can I animate<br>for you?</h2>
           </div>
-
-          <p class="section-description">
-            Motion design and AI video production built for startups, apps, and growing brands.
-          </p>
         </div>
 
         <div class="services-grid">
@@ -1254,7 +1231,7 @@
 
           <article class="service-card reveal">
             <h3>AI Powered Video Ads</h3>
-            <p>Studio-grade brand commercials without real-life shoot costs.</p>
+            <p>Studio-grade commercials at low cost without real-life shoots.</p>
             <div class="service-bottom">
               <a href="mailto:shelar.rohit2332@gmail.com?subject=AI%20Powered%20Video%20Ad%20Enquiry">Enquire ↗</a>
             </div>
@@ -1322,7 +1299,7 @@
       </div>
     </div>
 
-    <!-- PROCESS (5 STEPS WITH BIG OVERLAPPING LEFT NUMBERS) -->
+    <!-- PROCESS (5 STEPS WITH MONOCHROME CONTAINER-HEIGHT NUMBERS) -->
 
     <section class="process-section" id="process">
       <div class="container">
@@ -1331,15 +1308,11 @@
           <div>
             <h2>Clear workflow.<br>High-impact motion.</h2>
           </div>
-
-          <p class="section-description">
-            Five steps from initial script to sound-designed delivery.
-          </p>
         </div>
 
         <div class="process-grid">
 
-          <article class="process-card reveal" data-step="1">
+          <article class="process-card reveal">
             <span class="step-num" aria-hidden="true">1</span>
             <div class="process-body">
               <h3>Idea &amp; Script</h3>
@@ -1347,7 +1320,7 @@
             </div>
           </article>
 
-          <article class="process-card reveal" data-step="2">
+          <article class="process-card reveal">
             <span class="step-num" aria-hidden="true">2</span>
             <div class="process-body">
               <h3>Scene Planning</h3>
@@ -1355,7 +1328,7 @@
             </div>
           </article>
 
-          <article class="process-card reveal" data-step="3">
+          <article class="process-card reveal">
             <span class="step-num" aria-hidden="true">3</span>
             <div class="process-body">
               <h3>Visual Design</h3>
@@ -1363,7 +1336,7 @@
             </div>
           </article>
 
-          <article class="process-card reveal" data-step="4">
+          <article class="process-card reveal">
             <span class="step-num" aria-hidden="true">4</span>
             <div class="process-body">
               <h3>Animation</h3>
@@ -1371,7 +1344,7 @@
             </div>
           </article>
 
-          <article class="process-card reveal" data-step="5">
+          <article class="process-card reveal">
             <span class="step-num" aria-hidden="true">5</span>
             <div class="process-body">
               <h3>Sound Design</h3>
