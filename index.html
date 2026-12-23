@@ -39,6 +39,7 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 90px;
+      overflow-x: clip;
     }
 
     body {
@@ -47,6 +48,11 @@
       font-family: "DM Sans", sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    main, header, section, footer {
+      max-width: 100%;
     }
 
     a {
@@ -97,6 +103,7 @@
       font-weight: 800;
       font-size: 19px;
       letter-spacing: -0.8px;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -121,6 +128,7 @@
       padding: 11px 19px;
       border-radius: 100px;
       border: 1px solid #171815;
+      white-space: nowrap;
       transition: background .2s ease, transform .2s ease;
     }
 
@@ -249,9 +257,9 @@
       font-family: Manrope, sans-serif;
       max-width: 1040px;
       margin: 25px auto 0;
-      font-size: clamp(54px, 9vw, 112px);
-      line-height: .99;
-      letter-spacing: -6px;
+      font-size: clamp(50px, 8.2vw, 108px);
+      line-height: 1;
+      letter-spacing: -4.5px;
       font-weight: 600;
     }
 
@@ -405,7 +413,7 @@
       padding: 12px 20px;
       border: 1px solid var(--line);
       border-radius: 17px;
-      background: rgba(255,255,255,.7);
+      background: rgba(255,255,255,.78);
     }
 
     .logo-item img {
@@ -414,10 +422,6 @@
       width: auto;
       height: auto;
       object-fit: contain;
-    }
-
-    .logo-item img.invert-dark {
-      filter: brightness(0) invert(1);
     }
 
     @keyframes logo-marquee {
@@ -499,20 +503,22 @@
       text-underline-offset: 3px;
     }
 
-    /* PORTFOLIO (CLEAN VIDEO-ONLY MASONRY) */
+    /* PORTFOLIO (CLEAN EVEN-SPACED GRID — NO OVERLAP) */
 
     .portfolio-grid {
-      columns: 4;
-      column-gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
     }
 
     .portfolio-item {
-      display: inline-block;
+      position: static;
+      display: block;
       width: 100%;
-      margin-bottom: 16px;
-      break-inside: avoid;
+      margin: 0;
       cursor: pointer;
-      transition: transform .3s;
+      transition: transform .28s ease;
     }
 
     .portfolio-item:hover {
@@ -521,7 +527,7 @@
 
     .portfolio-art {
       position: relative;
-      min-height: 220px;
+      width: 100%;
       overflow: hidden;
       border-radius: 16px;
       border: 1px solid rgba(23,24,21,.08);
@@ -537,10 +543,17 @@
       display: block;
     }
 
-    .portfolio-art.ratio-9-16 { aspect-ratio: 9 / 16; }
     .portfolio-art.ratio-16-9 { aspect-ratio: 16 / 9; }
-    .portfolio-art.ratio-4-5 { aspect-ratio: 4 / 5; }
-    .portfolio-art.ratio-1-1 { aspect-ratio: 1 / 1; }
+    .portfolio-art.ratio-9-16 { aspect-ratio: 9 / 16; }
+
+    /* Group portrait videos cleanly in their own row with equal gap */
+    .portfolio-grid-portrait {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
 
     /* PORTFOLIO PREVIEW MODAL */
 
@@ -886,6 +899,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .portfolio-grid-portrait {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
       .process-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -898,10 +919,6 @@
     }
 
     @media (max-width: 900px) {
-      .portfolio-grid {
-        columns: 3;
-      }
-
       .about-grid,
       .faq-layout {
         grid-template-columns: 1fr;
@@ -911,15 +928,15 @@
 
     @media (max-width: 760px) {
       .hero {
-        padding-top: 68px;
+        padding-top: 64px;
       }
 
       .hero h1 {
-        letter-spacing: -3.5px;
+        letter-spacing: -2.8px;
       }
 
       .hero-showcase {
-        height: 300px;
+        height: 290px;
         margin-top: 30px;
       }
 
@@ -949,18 +966,24 @@
 
       nav {
         min-height: 67px;
+        gap: 12px;
       }
 
       .nav-links {
-        gap: 13px;
+        gap: 10px;
       }
 
       .nav-links a:not(.nav-contact) {
         display: none;
       }
 
+      .nav-links .nav-contact {
+        padding: 9px 15px;
+        font-size: 12px;
+      }
+
       section {
-        padding: 72px 0;
+        padding: 68px 0;
       }
 
       .section-heading {
@@ -969,23 +992,25 @@
       }
 
       .services-grid,
-      .process-grid {
+      .process-grid,
+      .portfolio-grid {
         grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid,
+      .portfolio-grid-portrait {
+        gap: 14px;
+      }
+
+      .portfolio-grid-portrait {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 14px;
       }
 
       .step-num {
         min-width: 58px;
         font-size: 56px;
         letter-spacing: -2.5px;
-      }
-
-      .portfolio-grid {
-        columns: 2;
-        column-gap: 10px;
-      }
-
-      .portfolio-item {
-        margin-bottom: 10px;
       }
 
       .logo-set {
@@ -1016,12 +1041,6 @@
       footer {
         flex-direction: column;
         align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 390px) {
-      .portfolio-grid {
-        columns: 1;
       }
     }
 
@@ -1072,7 +1091,7 @@
 
     <header class="hero container" id="home">
       <div class="eyebrow"><span class="dot"></span> Motion Design &amp; Animation</div>
-      <h1>Ideas deserve<br><span>to move.</span></h1>
+      <h1>Products deserve<br><span>to be seen.</span></h1>
       <div class="hero-bottom">
         <div class="hero-actions">
           <a href="#portfolio" class="btn btn-hero">Explore My Work <span aria-hidden="true">↘</span></a>
@@ -1101,9 +1120,9 @@
               <div class="logo-item"><img src="assets/brand-2.png" alt="VetRec" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-3.png" alt="Hector" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-4.png" alt="Codal" loading="lazy"></div>
-              <div class="logo-item"><img src="assets/brand-5.png" alt="Auroscale" class="invert-dark" loading="lazy"></div>
+              <div class="logo-item"><img src="assets/brand-5.png" alt="Auroscale" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-6.png" alt="Backboard.io" loading="lazy"></div>
-              <div class="logo-item"><img src="assets/brand-7.png" alt="Officely" class="invert-dark" loading="lazy"></div>
+              <div class="logo-item"><img src="assets/brand-7.png" alt="Officely" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-8.png" alt="Simplismart" loading="lazy"></div>
             </div>
             <div class="logo-set" aria-hidden="true">
@@ -1111,9 +1130,9 @@
               <div class="logo-item"><img src="assets/brand-2.png" alt="" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-3.png" alt="" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-4.png" alt="" loading="lazy"></div>
-              <div class="logo-item"><img src="assets/brand-5.png" alt="" class="invert-dark" loading="lazy"></div>
+              <div class="logo-item"><img src="assets/brand-5.png" alt="" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-6.png" alt="" loading="lazy"></div>
-              <div class="logo-item"><img src="assets/brand-7.png" alt="" class="invert-dark" loading="lazy"></div>
+              <div class="logo-item"><img src="assets/brand-7.png" alt="" loading="lazy"></div>
               <div class="logo-item"><img src="assets/brand-8.png" alt="" loading="lazy"></div>
             </div>
           </div>
@@ -1202,50 +1221,55 @@
       </div>
     </section>
 
-    <!-- PORTFOLIO (CLEAN VIDEO-ONLY MASONRY) -->
+    <!-- PORTFOLIO (CLEAN VIDEO-ONLY GRID WITH EQUAL GAPS) -->
 
     <section id="portfolio">
       <div class="container">
 
         <div class="section-heading reveal">
           <div>
-            <h2>Selected motion<br>&amp; video work.</h2>
+            <h2>Our work.</h2>
           </div>
         </div>
 
+        <!-- 16:9 Landscape videos -->
         <div class="portfolio-grid" id="portfolioGrid">
           <article class="portfolio-item reveal" data-video="assets/work-1.mp4">
             <div class="portfolio-art ratio-16-9"></div>
           </article>
-          <article class="portfolio-item reveal" data-video="assets/work-7.mp4">
-            <div class="portfolio-art ratio-9-16"></div>
-          </article>
           <article class="portfolio-item reveal" data-video="assets/work-2.mp4">
             <div class="portfolio-art ratio-16-9"></div>
-          </article>
-          <article class="portfolio-item reveal" data-video="assets/work-8.mp4">
-            <div class="portfolio-art ratio-9-16"></div>
           </article>
           <article class="portfolio-item reveal" data-video="assets/work-3.mp4">
             <div class="portfolio-art ratio-16-9"></div>
           </article>
-          <article class="portfolio-item reveal" data-video="assets/work-9.mp4">
-            <div class="portfolio-art ratio-9-16"></div>
-          </article>
           <article class="portfolio-item reveal" data-video="assets/work-4.mp4">
             <div class="portfolio-art ratio-16-9"></div>
-          </article>
-          <article class="portfolio-item reveal" data-video="assets/work-10.mp4">
-            <div class="portfolio-art ratio-9-16"></div>
           </article>
           <article class="portfolio-item reveal" data-video="assets/work-5.mp4">
             <div class="portfolio-art ratio-16-9"></div>
           </article>
-          <article class="portfolio-item reveal" data-video="assets/work-11.mp4">
-            <div class="portfolio-art ratio-9-16"></div>
-          </article>
           <article class="portfolio-item reveal" data-video="assets/work-6.mp4">
             <div class="portfolio-art ratio-16-9"></div>
+          </article>
+        </div>
+
+        <!-- 9:16 Portrait videos -->
+        <div class="portfolio-grid-portrait">
+          <article class="portfolio-item reveal" data-video="assets/work-7.mp4">
+            <div class="portfolio-art ratio-9-16"></div>
+          </article>
+          <article class="portfolio-item reveal" data-video="assets/work-8.mp4">
+            <div class="portfolio-art ratio-9-16"></div>
+          </article>
+          <article class="portfolio-item reveal" data-video="assets/work-9.mp4">
+            <div class="portfolio-art ratio-9-16"></div>
+          </article>
+          <article class="portfolio-item reveal" data-video="assets/work-10.mp4">
+            <div class="portfolio-art ratio-9-16"></div>
+          </article>
+          <article class="portfolio-item reveal" data-video="assets/work-11.mp4">
+            <div class="portfolio-art ratio-9-16"></div>
           </article>
         </div>
 
@@ -1475,6 +1499,7 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     // Auto-mount muted, looping 16:9 videos inside hero collage
+    const allAutoVideos = [];
     document.querySelectorAll(".hero-reel-frame[data-video]").forEach(frame => {
       const src = frame.dataset.video;
       if (!src) return;
@@ -1485,9 +1510,12 @@
       vid.autoplay = true;
       vid.loop = true;
       vid.playsInline = true;
-      vid.preload = "metadata";
+      vid.preload = "auto";
+      vid.setAttribute("muted", "");
+      vid.setAttribute("playsinline", "");
       frame.innerHTML = "";
       frame.appendChild(vid);
+      allAutoVideos.push(vid);
       const p = vid.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     });
@@ -1506,11 +1534,33 @@
       preview.loop = true;
       preview.playsInline = true;
       preview.preload = "metadata";
+      preview.setAttribute("muted", "");
+      preview.setAttribute("playsinline", "");
       artwork.innerHTML = "";
       artwork.appendChild(preview);
-      const p = preview.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+      allAutoVideos.push(preview);
     });
+
+    // Play/pause inline videos based on viewport visibility for smoother mobile performance
+    if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            const p = vid.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      allAutoVideos.forEach(vid => videoObserver.observe(vid));
+    } else {
+      allAutoVideos.forEach(vid => {
+        const p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      });
+    }
 
     // Modal preview for portfolio videos (no text overlays)
     const modal = document.getElementById("portfolioModal");
